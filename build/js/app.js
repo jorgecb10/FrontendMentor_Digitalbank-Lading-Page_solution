@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{let e=document.querySelector(".header__btns-ih"),t=document.querySelector(".navigation"),n=document.querySelector("body");e.addEventListener("click",()=>{t.classList.toggle("navigation--active"),n.classList.toggle("body--menu"),e.src=e.src.includes("icon-hamburger")?"./images/icon-close.svg":"./images/icon-hamburger.svg"})});

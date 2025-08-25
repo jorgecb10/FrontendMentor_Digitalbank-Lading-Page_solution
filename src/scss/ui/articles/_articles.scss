@@ -1,0 +1,73 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.articles {
+    background-color: v.$gray50;
+    padding-block: v.$separacion + 2rem;
+
+    &__cards {
+        margin-top: 4rem;
+
+        @include m.telefono {
+            @include m.grid(2, 2rem);
+        }
+
+        @include m.desktop { 
+            @include m.grid(4, 3rem)
+        }
+    }
+
+    &__card {
+        background-color: v.$white;
+        border-radius: .5rem;
+        margin-bottom: 2rem;
+
+        &:nth-child(4) {
+            margin-bottom: 0;
+        }
+
+        @include m.telefono {
+            margin-bottom: 0;
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 9 / 6;
+            object-fit: cover;
+
+            @include m.tablet {
+                aspect-ratio: 1 / 1;
+            }
+        }
+
+        &--info {
+            padding: 2rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        &--text {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 6; // número de líneas visibles
+            -webkit-box-orient: vertical;
+        }
+
+        &--author {
+            font-size: 12px;
+        }
+
+        &--heading {
+            margin-block: 1rem;
+            transition: all .3s ease;
+
+            &:hover {
+                background: linear-gradient(90deg, v.$cyan400, v.$green500);
+                background-clip: text;
+                color: transparent;
+                cursor: pointer;
+            }
+        }
+    }
+}

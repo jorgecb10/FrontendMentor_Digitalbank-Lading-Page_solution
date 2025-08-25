@@ -1,0 +1,40 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.header {
+    padding-block: 2rem;
+    background-color: v.$white;
+    z-index: 5;
+
+    @include m.tablet {
+        padding-block: 1.5rem;
+    }
+
+    &__content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    &__btns {
+        &-ri {
+            display: none;
+
+            @include m.tablet {
+                display: block;
+            }
+
+            &:hover {
+                opacity: .5;
+            }
+        }
+
+        &-ih {
+            cursor: pointer;
+            @include m.tablet {
+                display: none;
+            }
+        }
+    }
+}

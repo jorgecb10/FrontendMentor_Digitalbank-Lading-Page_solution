@@ -1,0 +1,46 @@
+@use 'variables' as v; 
+
+/** Media Queries **/
+@mixin telefono {
+    @media (min-width: v.$telefono) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (min-width: v.$tablet) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: v.$desktop) {
+        @content;
+    }
+}
+
+@mixin desktop2 {
+    @media (min-width: v.$desktop2) {
+        @content;
+    }
+}
+
+@mixin desktop3 {
+    @media (min-width: v.$desktop3) {
+        @content;
+    }
+}
+
+@mixin grid($columnas, $espaciado ) {
+    display: grid;
+    gap: $espaciado;
+    grid-template-columns: repeat($columnas, 1fr);
+}
+
+@mixin btn($color1, $color2) {
+    background: linear-gradient(10deg, $color1, $color2);
+    color: v.$white;
+    border: none;
+    padding: 1.2rem 3rem;
+    border-radius: 3rem;
+}
